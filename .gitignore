@@ -1,0 +1,45 @@
+# Backups — may contain personal info
+backups/
+*.backup.*
+.claude.json
+
+# Conversation history and transcripts (sensitive, large)
+history.jsonl
+projects/
+
+# Transient / auto-generated (no version control value)
+debug/
+tasks/
+ide/
+cache/
+session-env/
+shell-snapshots/
+todos/
+paste-cache/
+file-history/
+downloads/
+commands/
+weekly-status/
+mlflow/
+
+# Local-only / machine-specific
+settings.local.json
+stats-cache.json
+install.log
+
+# System files
+.DS_Store
+*.lock
+*.highwatermark
+
+# Editor temp files
+*.swp
+*.swo
+*~
+*.tmp
+
+# Plugin marketplace cache (downloaded, not your config)
+plugins/
+
+# Plan files (ephemeral, session-specific)
+plans/

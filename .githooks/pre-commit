@@ -1,0 +1,18 @@
+#!/bin/bash
+# Pre-commit hook: blocklist scan
+# Fails commit if any sensitive content is detected in staged files.
+# Configure with: git config core.hooksPath .githooks
+
+BLOCKLIST="disney|twdc|hulu|dsacq|meow|qmds|sameul|nasir|twdcgrid|media360|bedrock-central|confluence\.disney|espn|bamtech|hotstar|freeform"
+MATCHES=$(grep -ri "$BLOCKLIST" --include="*.md" --include="*.json" --include="*.sh" . 2>/dev/null | grep -v ".git/" | grep -v ".githooks/")
+if [ -n "$MATCHES" ]; then
+  echo ""
+  echo "BLOCKED: Sensitive content detected in staged files:"
+  echo ""
+  echo "$MATCHES"
+  echo ""
+  echo "Fix the above matches before committing."
+  exit 1
+fi
+
+echo "Pre-commit blocklist scan passed."

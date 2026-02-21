@@ -1,0 +1,38 @@
+{
+  "mcpServers": {
+    "jira": {
+      "_comment": "Jira MCP server — runs as a Docker container exposing SSE on port 3000",
+      "url": "http://localhost:3000/sse"
+    },
+    "confluence": {
+      "_comment": "Confluence MCP server — custom FastMCP server for Confluence API access",
+      "command": "uv",
+      "args": [
+        "run",
+        "--with", "fastmcp",
+        "--with", "python-dotenv",
+        "--with", "requests",
+        "fastmcp", "run",
+        "${HOME}/confluence-mcp-server/app/confluencemcp.py",
+        "--no-banner"
+      ]
+    },
+    "universal-doc": {
+      "_comment": "Google Workspace MCP server — read/write Google Docs, Sheets, Slides",
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory", "${HOME}/universal-doc-mcp",
+        "python", "-m", "universal_doc_mcp.server"
+      ]
+    },
+    "mlflow-mcp": {
+      "_comment": "MLflow MCP server — experiment tracking, trace management",
+      "command": "uv",
+      "args": ["run", "--with", "mlflow[mcp]>=3.5.1", "mlflow", "mcp", "run"],
+      "env": {
+        "MLFLOW_TRACKING_URI": "http://127.0.0.1:5000"
+      }
+    }
+  }
+}
